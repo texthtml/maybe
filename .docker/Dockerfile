@@ -20,9 +20,13 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && \
     apt-get install -y libzip-dev && \
     docker-php-ext-install zip
 
-RUN pecl install xdebug && docker-php-ext-enable xdebug
+# renovate: datasource=github-tags depName=xdebug/xdebug versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?<prerelease>[a-zA-Z]+\d*)?$
+ARG XDEBUG_VERSION=3.5.3
+RUN pecl install xdebug-${XDEBUG_VERSION} && docker-php-ext-enable xdebug
 
-RUN curl -sLo /usr/bin/phpdoc https://phpdoc.org/phpDocumentor.phar && chmod +x /usr/bin/phpdoc
+# renovate: datasource=github-releases depName=phpDocumentor/phpDocumentor extractVersion=^v(?<version>.+)$
+ARG PHPDOCUMENTOR_VERSION=3.10.0
+RUN curl -fsSLo /usr/bin/phpdoc https://github.com/phpDocumentor/phpDocumentor/releases/download/v${PHPDOCUMENTOR_VERSION}/phpDocumentor.phar && chmod +x /usr/bin/phpdoc
 
 RUN mkdir /app && chown ${USERNAME}: /app
 
