@@ -18,6 +18,7 @@ final class IsTest extends TestCase
         /** @var Option<mixed> $option */
         $option = Option\some($value);
 
+        // @mago-expect analysis:impossible-type-comparison 🙈 mago ignores the widening @var and keeps the narrowed type
         Assert::assertTrue($option->isSome());
 
         /** @var Option<mixed> $option */
@@ -37,6 +38,7 @@ final class IsTest extends TestCase
         /** @var Option<mixed> $option */
         $option = Option\none();
 
+        // @mago-expect analysis:impossible-type-comparison 🙈 mago ignores the widening @var and keeps the narrowed type
         Assert::assertTrue($option->isNone());
     }
 
