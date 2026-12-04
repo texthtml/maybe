@@ -20,11 +20,16 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get update && \
     apt-get install -y libzip-dev && \
     docker-php-ext-install zip
 
-# renovate: datasource=github-tags depName=xdebug/xdebug versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?<prerelease>[a-zA-Z]+\d*)?$
-ARG XDEBUG_VERSION=3.5.3
-RUN pecl install xdebug-${XDEBUG_VERSION} && docker-php-ext-enable xdebug
+# xdebug >= 3.6 is required for PHP 8.6 (pecl is no longer shipped in the php image)
+# renovate: datasource=github-tags depName=xdebug/xdebug versioning=pep440
+ARG XDEBUG_VERSION=3.6.0alpha1
+RUN docker-php-source extract && \
+    mkdir /usr/src/php/ext/xdebug && \
+    curl -fsSL https://github.com/xdebug/xdebug/archive/refs/tags/${XDEBUG_VERSION}.tar.gz | tar xz --strip-components=1 -C /usr/src/php/ext/xdebug && \
+    docker-php-ext-install xdebug && \
+    docker-php-source delete
 
-# renovate: datasource=github-releases depName=phpDocumentor/phpDocumentor extractVersion=^v(?<version>.+)$
+# renovate: datasource=github-releases depName=phpDocumentor/phpDocumentor extractVersion=^v(?<version>.*)$
 ARG PHPDOCUMENTOR_VERSION=3.10.0
 RUN curl -fsSLo /usr/bin/phpdoc https://github.com/phpDocumentor/phpDocumentor/releases/download/v${PHPDOCUMENTOR_VERSION}/phpDocumentor.phar && chmod +x /usr/bin/phpdoc
 
