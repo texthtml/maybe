@@ -44,7 +44,6 @@ final class IfyTest extends TestCase
             exceptionClass: [\LogicException::class, \DivisionByZeroError::class],
         )();
 
-        // @mago-expect analysis:impossible-type-comparison 🙈 mago wrongly infers Err from the exception class list
         Assert::assertTrue($result->isErr());
     }
 
