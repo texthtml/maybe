@@ -69,7 +69,7 @@ function test_is_none(Option $option): int
         return $option->unwrap();
     }
 
-    // 🫥 phpstan & psalm & mago: blind spot — none of them catch the redundant assertion (unwrap()'s assert repeats the narrowed Some type); psalm used to report RedundantConditionGivenDocblockType here but stopped after the lock file maintenance
+    // 🫥 phpstan & psalm & mago: blind spot — none of them catch the redundant assertion (unwrap()'s assert repeats the narrowed Some type)
     /** @psalm-suppress MissingThrowsDocblock 🙈 */
     return $option->unwrap();
 }
