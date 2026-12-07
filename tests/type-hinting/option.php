@@ -69,12 +69,7 @@ function test_is_none(Option $option): int
         return $option->unwrap();
     }
 
-    /**
-     * 🫥 phpstan & mago: blind spot — they miss the redundant assertion psalm catches (unwrap()'s assert repeats the narrowed Some type)
-     *
-     * @psalm-suppress MissingThrowsDocblock 🙈
-     * @psalm-suppress RedundantConditionGivenDocblockType 🎯
-     */
+    /** @psalm-suppress MissingThrowsDocblock 🙈 */
     return $option->unwrap();
 }
 
