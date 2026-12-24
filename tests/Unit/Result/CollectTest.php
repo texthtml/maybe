@@ -36,12 +36,12 @@ final class CollectTest extends TestCase
 
     public function testCollectOfEmptyGenerator(): void
     {
-        $empty = (static function (): iterable {
-            yield from [];
-        })();
-
-        /** @var iterable<Result<int, string>> $empty */
-        $empty = $empty;
+        $empty = (
+            /** @return iterable<Result<int, string>> */
+            static function (): iterable {
+                yield from [];
+            }
+        )();
 
         $collected = Result\collect($empty);
 

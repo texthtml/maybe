@@ -45,7 +45,7 @@ final class BooleanTest extends TestCase
 
         Assert::assertEquals(
             $expected,
-            $result = $left->andThen(static function (mixed $value) use ($right, &$calls): mixed {
+            $result = $left->andThen(static function (mixed $value) use ($right, &$calls): Result {
                 $calls[] = $value;
 
                 return $right;
@@ -93,7 +93,7 @@ final class BooleanTest extends TestCase
 
         Assert::assertEquals(
             $expected,
-            $result = $left->orElse(static function () use ($right, &$calls): mixed {
+            $result = $left->orElse(static function () use ($right, &$calls): Result {
                 $calls++;
 
                 return $right;

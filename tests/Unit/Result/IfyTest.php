@@ -44,6 +44,7 @@ final class IfyTest extends TestCase
             exceptionClass: [\LogicException::class, \DivisionByZeroError::class],
         )();
 
+        // @mago-expect analysis:impossible-type-comparison -- mago infers the callback never returns (`intdiv()` by literal 0), so the result can only be `Err`
         Assert::assertTrue($result->isErr());
     }
 

@@ -186,7 +186,6 @@ function ify(callable $callback, array|string $exceptionClass = \Exception::clas
 {
     // @mago-ignore analysis:unhandled-thrown-type -- rethrowing exceptions not in $exceptionClass is the point
     return static fn (mixed ...$args): Result => Result\trap(
-        // @mago-expect analysis:too-many-arguments -- `$callback`'s arity is only known by the caller, which passes the arguments
         static fn () => $callback(...$args),
         $exceptionClass,
         $toErr,

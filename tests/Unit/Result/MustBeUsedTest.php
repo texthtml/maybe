@@ -85,11 +85,11 @@ final class MustBeUsedTest extends TestCase
 
             // simulate an unregistered-but-live Result (as an unserialized one is):
             // drop its reaper entry, then use it again
-            \assert($result instanceof Result\Ok || $result instanceof Result\Err);
+            \assert($result instanceof Result\Ok || $result instanceof Result\Err, description: 'the factory returns a concrete Ok or Err');
             $method = new \ReflectionMethod($result::class, 'reapers');
             // @mago-ignore analysis:mixed-assignment -- reflection returns mixed by design
             $reapers = $method->invoke(null);
-            \assert($reapers instanceof \WeakMap);
+            \assert($reapers instanceof \WeakMap, description: 'reapers() returns a WeakMap');
             $reapers->offsetUnset($result);
 
             $result->unwrapOr(null);
