@@ -225,7 +225,6 @@ function ify(callable $callback, mixed $noneValue = null, bool $strict = true, ?
     // Pick the conversion once here rather than on every call of the returned closure.
     if ($isSome !== null) {
         return static function (mixed ...$args) use ($callback, $isSome): Option {
-            // @mago-expect analysis:too-many-arguments -- `$callback`'s arity is only known by the caller, which passes the arguments
             $value = $callback(...$args);
 
             return $isSome($value)
@@ -236,7 +235,6 @@ function ify(callable $callback, mixed $noneValue = null, bool $strict = true, ?
 
     if ($strict) {
         return static function (mixed ...$args) use ($callback, $noneValue): Option {
-            // @mago-expect analysis:too-many-arguments -- `$callback`'s arity is only known by the caller, which passes the arguments
             $value = $callback(...$args);
 
             return $value === $noneValue
@@ -246,7 +244,6 @@ function ify(callable $callback, mixed $noneValue = null, bool $strict = true, ?
     }
 
     return static function (mixed ...$args) use ($callback, $noneValue): Option {
-        // @mago-expect analysis:too-many-arguments -- `$callback`'s arity is only known by the caller, which passes the arguments
         $value = $callback(...$args);
 
         // @mago-expect analysis:possibly-null-operand -- left: `$value` may be null, comparing it to `$noneValue` is the point

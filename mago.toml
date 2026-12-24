@@ -39,6 +39,8 @@ no-eval = { exclude = ["tests/Unit"] }
 halstead = { effort-threshold = 7000 }
 assertion-style = { style = "self_" }
 function-name = { camel = true, exclude = ["tests/type-hinting"] }
+# type-hinting fixtures call `ify()`-wrapped closures positionally on purpose: that is what they check
+literal-named-argument = { exclude = ["tests/type-hinting"] }
 
 [analyzer]
 plugins = []

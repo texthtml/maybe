@@ -38,7 +38,7 @@ final class BooleanTest extends TestCase
             ? []
             : [$left->unwrap()];
 
-        Assert::assertSame($expected, $left->andThen(static function (mixed $value) use ($right, &$calls): mixed {
+        Assert::assertSame($expected, $left->andThen(static function (mixed $value) use ($right, &$calls): Option {
             $calls[] = $value;
 
             return $right;
@@ -61,7 +61,7 @@ final class BooleanTest extends TestCase
             ? 1
             : 0;
 
-        Assert::assertSame($expected, $left->orElse(static function () use ($right, &$calls): mixed {
+        Assert::assertSame($expected, $left->orElse(static function () use ($right, &$calls): Option {
             $calls++;
 
             return $right;

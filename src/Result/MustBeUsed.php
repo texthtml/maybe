@@ -12,8 +12,6 @@ trait MustBeUsed
     {
         static $reapers;
 
-        // @mago-ignore analysis:mixed-assignment -- mago loses the WeakMap type on `static` vars
-        // @mago-ignore analysis:mixed-return-statement
         return $reapers ??= new \WeakMap();
     }
 

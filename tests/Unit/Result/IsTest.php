@@ -18,6 +18,7 @@ final class IsTest extends TestCase
         /** @var Result<mixed, mixed> $result */
         $result = Result\ok($value);
 
+        // @mago-expect analysis:impossible-type-comparison -- mago ignores the `@var` widening above and knows the concrete variant
         Assert::assertTrue($result->isOk());
         Assert::assertResultUsed($result);
 
@@ -40,6 +41,7 @@ final class IsTest extends TestCase
         /** @var Result<mixed, mixed> $result */
         $result = Result\err($value);
 
+        // @mago-expect analysis:impossible-type-comparison -- mago ignores the `@var` widening above and knows the concrete variant
         Assert::assertTrue($result->isErr());
         Assert::assertResultUsed($result);
     }
